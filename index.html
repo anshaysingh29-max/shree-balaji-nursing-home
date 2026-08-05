@@ -164,58 +164,7 @@ h1 em::after { content: ""; position: absolute; left: 3%; right: 0; bottom: -8px
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
 
 </style>
-  <script defer>
-const header = document.querySelector('.site-header');
-const menuButton = document.querySelector('.menu-toggle');
-const nav = document.querySelector('.primary-nav');
 
-const setMenu = (open) => {
-  nav.classList.toggle('open', open);
-  menuButton.setAttribute('aria-expanded', String(open));
-  menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-  document.body.classList.toggle('menu-open', open);
-};
-
-menuButton.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
-nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
-window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 12), { passive: true });
-
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12, rootMargin: '0px 0px -50px' });
-
-document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
-
-document.getElementById('year').textContent = new Date().getFullYear();
-
-const dateInput = document.querySelector('input[type="date"]');
-const today = new Date();
-today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
-dateInput.min = today.toISOString().split('T')[0];
-
-const form = document.getElementById('appointment-form');
-form.addEventListener('submit', (event) => {
-  event.preventDefault();
-  if (!form.reportValidity()) return;
-  const values = Object.fromEntries(new FormData(form).entries());
-  const text = [
-    'Hello Shree Balaji Nursing Home, I would like to request an appointment.',
-    '',
-    `Name: ${values.name}`,
-    `Phone: ${values.phone}`,
-    `Speciality: ${values.speciality}`,
-    `Preferred date: ${values.date}`,
-    values.message ? `Message: ${values.message}` : ''
-  ].filter(Boolean).join('\n');
-  window.open(`https://wa.me/919853985359?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
-});
-
-</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -501,5 +450,57 @@ form.addEventListener('submit', (event) => {
   </footer>
 
   <a class="floating-emergency" href="tel:+919853985359" aria-label="Call emergency number"><span>✚</span><span><small>Emergency</small>Call now</span></a>
+  <script>
+const header = document.querySelector('.site-header');
+const menuButton = document.querySelector('.menu-toggle');
+const nav = document.querySelector('.primary-nav');
+
+const setMenu = (open) => {
+  nav.classList.toggle('open', open);
+  menuButton.setAttribute('aria-expanded', String(open));
+  menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+  document.body.classList.toggle('menu-open', open);
+};
+
+menuButton.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
+window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 12), { passive: true });
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -50px' });
+
+document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const dateInput = document.querySelector('input[type="date"]');
+const today = new Date();
+today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+dateInput.min = today.toISOString().split('T')[0];
+
+const form = document.getElementById('appointment-form');
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  if (!form.reportValidity()) return;
+  const values = Object.fromEntries(new FormData(form).entries());
+  const text = [
+    'Hello Shree Balaji Nursing Home, I would like to request an appointment.',
+    '',
+    `Name: ${values.name}`,
+    `Phone: ${values.phone}`,
+    `Speciality: ${values.speciality}`,
+    `Preferred date: ${values.date}`,
+    values.message ? `Message: ${values.message}` : ''
+  ].filter(Boolean).join('\n');
+  window.open(`https://wa.me/919853985359?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+});
+
+</script>
 </body>
 </html>
